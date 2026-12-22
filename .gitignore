@@ -8,3 +8,8 @@ counts_*.csv
 
 __pycache__/
 .DS_Store
+
+# Stage 2 output, derived from the same data
+*.expected.csv
+*.expected.csv.partial
+stats_*.txt
