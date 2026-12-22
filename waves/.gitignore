@@ -1,0 +1,3 @@
+# Waveform dumps are generated, so only the folder is tracked.
+*
+!.gitignore

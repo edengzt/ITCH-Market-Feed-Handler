@@ -6,5 +6,8 @@
 # Per-stock message counts, derived from the same data
 counts_*.csv
 
+# FuseSoC and Verilator build output
+/build/
+
 __pycache__/
 .DS_Store
