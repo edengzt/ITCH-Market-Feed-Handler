@@ -1,0 +1,10 @@
+# Nasdaq market data: don't publish until the data terms are checked.
+# The raw full-day .gz is also 3.66 GB.
+*.itch
+*.itch.partial
+*.gz
+# Per-stock message counts, derived from the same data
+counts_*.csv
+
+__pycache__/
+.DS_Store
