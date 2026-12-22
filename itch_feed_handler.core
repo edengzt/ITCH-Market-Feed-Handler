@@ -1,0 +1,49 @@
+CAPI=2:
+# Build and run from the repository root:
+#   fusesoc run --target=sim itch_feed_handler
+#
+# Replace the your_module names below with real files. List packages before the
+# modules that use them.
+#
+# In the testbench, write waveforms to the waves folder:
+#   $dumpfile("waves/tb_your_module.fst");
+#   $dumpvars(0, tb_your_module);
+name: ::itch_feed_handler:0.1.0
+description: FPGA feed handler for Nasdaq ITCH 5.0
+
+filesets:
+  rtl:
+    file_type: systemVerilogSource
+    files:
+      - source/your_module.sv
+  tb:
+    file_type: systemVerilogSource
+    files:
+      - testbench/tb_your_module.sv
+
+scripts:
+  # The simulation runs in build/<core>/sim, so link the waves folder there.
+  link_waves:
+    cmd: [ln, -sfn, ../../../waves, waves]
+
+targets:
+  default: &default
+    filesets: [rtl]
+
+  sim:
+    <<: *default
+    filesets: [rtl, tb]
+    toplevel: tb_your_module
+    flow: sim
+    flow_options:
+      tool: verilator
+      mode: binary
+      verilator_options:
+        - -Wall
+        - --timescale 1ns/1ps
+        - --trace-fst
+        # FST waveforms need lz4, which Homebrew keeps outside the default path.
+        - -CFLAGS -I/opt/homebrew/include
+        - -LDFLAGS -L/opt/homebrew/lib
+    hooks:
+      pre_build: [link_waves]
